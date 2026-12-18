@@ -173,3 +173,23 @@ Comandos: `node src/medir.js`. Las funciones reciben el contador como objeto por
 **Predicción:** si n se duplica, el número de pares pasa de n(n-1)/2 a 2n(2n-1)/2, casi cuatro veces más. El `includes` dentro del doble ciclo añade otro recorrido; en el peor caso formal puede elevar el costo por encima de O(n²) si crece la lista de recurrentes. El cuello principal ya es el doble ciclo y la optimización eliminará tanto las comparaciones como la búsqueda lineal.
 
 **Prueba:** `node src/medir-recurrentes.js`. Se miden 1.000, 2.000, 4.000, 8.000 y 16.000 registros; las estimaciones para 100.000 y 1.000.000 se calculan desde la última medición, sin ejecutar tamaños excesivos. `console.time` y `console.timeEnd` verifican duración real.
+
+### MiniReto 7: tiempo, memoria y métodos encadenados
+
+`totalCiudadCadena` normaliza ciudades con `map`, selecciona válidas con `filter`, transforma subtotales con otro `map` y los suma con `reduce`: cuatro pasadas O(n), tres arreglos intermedios O(n) de memoria adicional. `totalCiudadUnaPasada` hace un solo `for...of`: una pasada O(n) y O(1) espacio extra. Ambas coinciden para 10.000 ventas (y caso ciudad inexistente).
+
+**¿Por qué O(4n) = O(n)?** Big O ignora constantes, pero para una misma plataforma cuatro pasadas pueden costar más tiempo y memoria.
+
+| Función | Tiempo | Espacio extra |
+| --- | --- | --- |
+| valorVenta, primeraVenta | O(1) | O(1) |
+| totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, ventasDelDia | O(n) | O(1), salvo ventasDelDia O(n) por el resultado |
+| totalVendidoM, unidadesVendidasM, ventasPorCiudadM | O(n) | O(n) |
+| totalPorCiudad, unidadesPorProducto | O(n) | O(u) por grupos únicos |
+| topProductosPorValor | O(n + p log p) | O(p+n) |
+| clientesRecurrentes (versión de diagnóstico) | O(n²) por pares; includes podría añadir costo | O(u) |
+| totalCiudadCadena | O(n) | O(n) |
+| totalCiudadUnaPasada | O(n) | O(1) |
+
+**Decisión:** dejar `totalCiudadUnaPasada` como versión preferida de totalCiudad por su ahorro de arreglos temporales y claridad.
+Prueba: `node src/memoria.js`.
