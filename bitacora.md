@@ -163,3 +163,13 @@ Para totalVendidoM(ventas)
 
 **Comparación:** los resultados confirman crecimiento lineal frente a constante. Generador: cantidades aleatorias entre 1 y 5, clientes repetidos en torno a n/3, ciudades y productos fijos, IDs únicos.
 Comandos: `node src/medir.js`. Las funciones reciben el contador como objeto por referencia.
+
+### MiniReto 6: diagnóstico de clientes recurrentes O(n²)
+
+**Traza de 5 ventas:** para C01, C02, C01, C03, C02, el ciclo compara los pares (0,1), (0,2), (0,3), (0,4), (1,2), (1,3), (1,4), (2,3), (2,4), (3,4): **10** comparaciones. El resultado es C01 y C02, una sola vez cada uno.
+
+**Muestra de 12 ventas:** C01, C02 y C03.
+
+**Predicción:** si n se duplica, el número de pares pasa de n(n-1)/2 a 2n(2n-1)/2, casi cuatro veces más. El `includes` dentro del doble ciclo añade otro recorrido; en el peor caso formal puede elevar el costo por encima de O(n²) si crece la lista de recurrentes. El cuello principal ya es el doble ciclo y la optimización eliminará tanto las comparaciones como la búsqueda lineal.
+
+**Prueba:** `node src/medir-recurrentes.js`. Se miden 1.000, 2.000, 4.000, 8.000 y 16.000 registros; las estimaciones para 100.000 y 1.000.000 se calculan desde la última medición, sin ejecutar tamaños excesivos. `console.time` y `console.timeEnd` verifican duración real.
