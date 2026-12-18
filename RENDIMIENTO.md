@@ -67,3 +67,42 @@ Contamos **una visita a un registro** por operación. La tabla no representa ins
 ## Revisión técnica
 
 Se recomienda que otra persona reproduzca los scripts y revise: casos vacíos, entrada con cantidad cero, comparación de complejidad y proyección. **La revisión por un compañero está pendiente**; no se registra como realizada.
+
+---
+
+## Informe final de optimizaciones · v1.0
+
+| Función | Tiempo esperado | Espacio extra | Evidencia del código |
+| --- | --- | --- | --- |
+| clientesRecurrentesSet | O(n) | O(u) | Un ciclo y dos Set |
+| comprasPorCliente | O(n) | O(u) | Un ciclo con Map |
+| clientesRecurrentesMap | O(n+u) | O(u) | Map y recorrido de claves |
+| comboRegaloFuerzaBruta | O(p²) | O(1) | Pares de productos con doble for |
+| comboRegalo | O(p) | O(p) | Complementos en Map |
+| productoEstrellaPorCiudad | O(n+g) | O(g) | Map por ciudad y producto |
+| primerClienteUnico | O(n) | O(u) | Dos recorridos y Map |
+| mejorSemanaBruta | O(nk) | O(1) | Cada bloque de k días desde cero |
+| mejorSemana | O(n) | O(1) | Ventana deslizante |
+| parMasCercano | O(p log p) | O(p) | Copia, ordenamiento numérico y dos punteros |
+
+Aquí `n` es número de ventas, `u` clientes únicos, `g` grupos ciudad/producto y `p` productos del catálogo. Los accesos a Set y Map se consideran O(1) esperado. Ningún análisis del **reporte final** requiere O(n²) con respecto al número de ventas. La versión cuadrática sigue presente solo para comparación histórica.
+
+### Comparación real de v0.1 y v1.0
+
+Mediciones de una ejecución local con Node.js, mismo arreglo por tamaño; los valores cambiarán al repetir:
+
+| Registros | Indicadores v0.1 (ms) | Reporte completo v1.0 (ms) |
+| ---: | ---: | ---: |
+| 10.000 | 14,41 | 18,41 |
+| 100.000 | 113,64 | 77,53 |
+
+No se deben interpretar estos dos tiempos como un porcentaje de mejora: v1.0 realiza más análisis. Para comparar el mismo cálculo recurrente, se obtuvieron las siguientes mediciones:
+
+| Registros | Algoritmo cuadrático (ms) | Algoritmo Set (ms) |
+| ---: | ---: | ---: |
+| 10.000 | 348,56 | 0,76 |
+| 100.000 | No ejecutado completamente por costo elevado | 12,75 |
+
+La mejora en la función de recurrencia supera el 99 % en la ejecución observada a n=10.000; no es una garantía para todas las máquinas. La versión cuadrática no forma parte del reporte final.
+
+**Prueba del producto final:** `node src/reporte.js 100000` se ejecutó localmente en 170,80 ms en un ensayo previo, por debajo del límite de 5.000 ms. `npm test` verificó datos originales, casos vacíos, combos, ventanas, recurrencias y no mutación. Repetir las mediciones en el entorno de evaluación.

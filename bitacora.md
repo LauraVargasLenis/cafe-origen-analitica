@@ -229,3 +229,17 @@ Prueba: `node src/comercial.js`. Se contemplan sin combinación, empate de frecu
 **Presupuesto:** `parMasCercano` copia y ordena precios O(p log p); recorre con dos punteros desde los extremos O(p). Si la suma supera presupuesto, retrocede el derecho; si cabe, registra mejor par y avanza el izquierdo. O(p) espacio extra. No devuelve montos mayores al presupuesto, y null cuando no existe solución (por ejemplo $40.000 con el catálogo actual).
 
 Comando: `node src/ventanas.js`. Los costos incluyen la ordenación sin mutar el catálogo.
+
+### MiniReto 12: integración final Café Origen v1.0
+
+El reporte se amplió a nueve secciones: resumen general, ciudades, unidades por producto, ranking de productos, clientes recurrentes, producto estrella por ciudad, combo de regalo y par para presupuesto, primer cliente único y mejor semana. `process.argv[2]` permite generar n ventas para medir el rendimiento sin tocar los 12 datos originales.
+
+**Comandos:** `node src/reporte.js`, `node src/reporte.js 100000`, `node src/comparar-versiones.js`, `npm test`.
+
+**Pruebas:** muestra total de $985.000, 21 unidades, 11 compras válidas, caso día vacío, Medellín normalizado a $356.000, cliente único C04, regalo de $87.000, mejor semana desde el día 24 con 3.670 miles de pesos, presupuesto máximo y conservación de las ventas originales. Todos los scripts y pruebas del ZIP local se ejecutaron sin errores.
+
+**Corrección sobre la nota del MiniReto 10:** el catálogo SÍ permite una combinación de $61.000: Origen Nariño 250 g ($26.000) + Taza de cerámica ($35.000); la nota anterior que decía 'sin solución' era incorrecta. El ejemplo de $40.000 sí carece de solución.
+
+**Resumen de la semana:** MiniReto 1 creó la muestra y el diccionario; 2 indicadores con ciclos; 3 agrupaciones y rankings; 4 reporte v0.1 y depuración; 5 generador y operaciones; 6 diagnóstico de recurrencia con bucles anidados; 7 memoria y recorridos; 8 informe Big O v0.2; 9 optimización Set/Map; 10 complementos y frecuencias; 11 ventana deslizante y dos punteros; 12 integración, mediciones y pruebas.
+
+**Cierre:** se mantienen funciones puras y el arreglo original; para cada necesidad se seleccionó una estructura apropiada: diccionarios, Set, Map, recorrido único y ventana deslizante. La optimización reduce el cuello de botella recurrente de O(n²) a O(n) esperado, con memoria O(u).
