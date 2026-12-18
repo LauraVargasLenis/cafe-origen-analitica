@@ -193,3 +193,9 @@ Comandos: `node src/medir.js`. Las funciones reciben el contador como objeto por
 
 **Decisión:** dejar `totalCiudadUnaPasada` como versión preferida de totalCiudad por su ahorro de arreglos temporales y claridad.
 Prueba: `node src/memoria.js`.
+
+### MiniReto 8: versión v0.2 e informe de rendimiento
+
+Se consolidaron las funciones del Día 1 y las herramientas de los MiniRetos 5–7 en `RENDIMIENTO.md`: tabla de complejidades temporal/espacial, mediciones de 10.000 ventas, extrapolación a 1.000.000, riesgos y plan de optimización. La medición de tiempos corresponde al entorno de prueba local; los equipos pueden reportar valores diferentes.
+
+**Observación para revisión de otro compañero:** corroborar el alcance de la complejidad de `clientesRecurrentes`, ya que `includes` introduce un recorrido adicional que puede elevar su costo de peor caso. Revisión humana pendiente.
