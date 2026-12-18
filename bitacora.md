@@ -209,3 +209,13 @@ Se consolidaron las funciones del Día 1 y las herramientas de los MiniRetos 5�
 **Optimización:** `clientesRecurrentesSet` usa `vistos` y `recurrentes`; cada cliente se consulta/añade en O(1) esperado, por lo que tiempo O(n), espacio O(u). Alternativa `comprasPorCliente` usa `Map` de frecuencias y `clientesRecurrentesMap` filtra los conteos O(n+u).
 
 **Validación:** al ordenar los resultados, las tres versiones coinciden en 12 ventas (C01, C02, C03) y en 5.000 aleatorias. `node src/comparar-recurrentes.js` mide 1.000, 10.000 y 100.000 ventas. Se omite la versión cuadrática con 100.000 por costo. **Intercambio:** mayor memoria adicional O(u) a cambio de evitar comparar pares. La v1.0 usa Set.
+
+### MiniReto 10: complementos y frecuencias con Map
+
+1. `comboRegaloFuerzaBruta` recorre parejas distintas O(p²). `comboRegalo` consulta el complemento `valor - precio` en un `Map` durante una sola pasada, O(p) tiempo esperado y O(p) espacio. Con $87.000 devuelve Origen Huila 500 g ($42.000) + Origen Sierra 500 g ($45.000). Con $61.000 retorna null; con $40.000 devuelve filtros ($18.000) si existiera otro de $22.000, pero el catálogo real no tiene esa pareja y retorna null.
+2. `productoEstrellaPorCiudad`: Map de ciudad a Map de frecuencias por producto, ignorando cantidad cero. Se cuenta aparición por venta, no unidades. En empates conserva el primer producto visto en esa ciudad, por orden de entrada. Tiempo O(n+g); espacio O(g).
+3. `primerClienteUnico`: primera pasada Map de frecuencias, segunda pasada conserva orden original; devuelve C04 para la muestra de 12. O(n) tiempo y O(u) espacio. En arreglo vacío devuelve null.
+
+**Traza del combo 87.000:** vistos 26.000; llega 42.000, busca 45.000 (no); llega 45.000, busca 42.000 (sí). Un único recorrido.
+
+Prueba: `node src/comercial.js`. Se contemplan sin combinación, empate de frecuencias y arreglo vacío.
