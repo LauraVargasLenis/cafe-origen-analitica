@@ -199,3 +199,13 @@ Prueba: `node src/memoria.js`.
 Se consolidaron las funciones del Día 1 y las herramientas de los MiniRetos 5–7 en `RENDIMIENTO.md`: tabla de complejidades temporal/espacial, mediciones de 10.000 ventas, extrapolación a 1.000.000, riesgos y plan de optimización. La medición de tiempos corresponde al entorno de prueba local; los equipos pueden reportar valores diferentes.
 
 **Observación para revisión de otro compañero:** corroborar el alcance de la complejidad de `clientesRecurrentes`, ya que `includes` introduce un recorrido adicional que puede elevar su costo de peor caso. Revisión humana pendiente.
+
+### MiniReto 9: clientes recurrentes en tiempo lineal
+
+**Problema:** entrada: ventas con identificadores de cliente; salida: clientes que aparecen en más de una compra, sin duplicados; casos borde: lista vacía, todos únicos, todos iguales, cambio del orden; restricción: identificar en tiempo lineal.
+
+**Solución de fuerza bruta:** comparar cada venta con posteriores usando dos bucles O(n²), con `includes` potencialmente más costoso.
+
+**Optimización:** `clientesRecurrentesSet` usa `vistos` y `recurrentes`; cada cliente se consulta/añade en O(1) esperado, por lo que tiempo O(n), espacio O(u). Alternativa `comprasPorCliente` usa `Map` de frecuencias y `clientesRecurrentesMap` filtra los conteos O(n+u).
+
+**Validación:** al ordenar los resultados, las tres versiones coinciden en 12 ventas (C01, C02, C03) y en 5.000 aleatorias. `node src/comparar-recurrentes.js` mide 1.000, 10.000 y 100.000 ventas. Se omite la versión cuadrática con 100.000 por costo. **Intercambio:** mayor memoria adicional O(u) a cambio de evitar comparar pares. La v1.0 usa Set.
