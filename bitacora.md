@@ -141,3 +141,11 @@ Para totalVendidoM(ventas)
 
 - **¿Cómo comprobaste que el arreglo `ventas` original no fue modificado?**:
 - **Comando para ejecutar el reporte**:
+
+
+### MiniReto 4: depuración e integración del informe v0.1
+
+- **Error reproducido:** el reporte anterior importaba `totalUnidades`, `ventaMayorValor`, `ventasDeCiudad` y otras funciones no exportadas por `analitica.js`. Síntoma: `TypeError: totalUnidades is not a function`. Hipótesis: la plantilla tenía nombres diferentes. Prueba: inspeccionar las exportaciones reales. Causa: desacople entre módulos. Corrección: importar `unidadesVendidas`, `ventaMayor`, `ticketPromedio`, `totalPorCiudad`, `unidadesPorProducto` y `topProductosPorValor`.
+- **Error del día vacío:** si se divide un total entre cero compras válidas, aparece `NaN`. Prueba: `ticketPromedio([])` y `ventasDelDia(ventas, "2026-10-01")`; corrección: el ticket retorna 0 y el día vacío suma 0. No se imprimen valores `undefined`.
+- **Comando:** `node src/reporte.js`. Cuatro secciones: resumen general, ventas por ciudad, unidades por producto y ranking.
+- **Traza manual:** suma de ventas $985.000; 21 unidades; 11 compras válidas; Medellín $356.000; ticket = 985.000 / 11 = $89.545,45. El dato original con cantidad cero permanece intacto.

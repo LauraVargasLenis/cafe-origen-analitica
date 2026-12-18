@@ -1,62 +1,46 @@
 /**
- * Reporte de Consola - Café Origen v0.1 (Plantilla Base)
- * Ejecuta este archivo para probar tus funciones: node src/reporte.js
+ * MiniReto 4 · Reporte de Café Origen.
+ * Uso: node src/reporte.js
  */
 const { ventas } = require("./datos");
 const {
-  valorVenta,
-  totalVendido,
-  totalUnidades,
-  ventaMayorValor,
-  ventasDeCiudad,
-  promedioPorVenta,
-  ventasValidas,
-  resumenVentas,
-  totalPorCiudad,
-  unidadesPorProducto,
-  topProductosPorValor,
+  totalVendido, unidadesVendidas, ventaMayor, ticketPromedio,
+  totalPorCiudad, unidadesPorProducto, topProductosPorValor, ventasDelDia
 } = require("./analitica");
 
-console.log("==============================================================");
-console.log("         REPORTE DE ANALÍTICA - CAFÉ ORIGEN v0.1              ");
-console.log("==============================================================\n");
+function pesos(valor) {
+  return "$" + valor.toLocaleString("es-CO");
+}
 
-// ----------------------------------------------------------------------------
-// 1. EXPLORACIÓN INICIAL DE DATOS (Minirreto 1)
-// ----------------------------------------------------------------------------
-console.log("--- 1. EXPLORACIÓN DE LA MUESTRA (Minirreto 1) ---");
-console.log("Cantidad de registros:", ventas.length);
-console.log("Primer registro      :", ventas[0]);
-console.log("Último registro      :", ventas.at(-1));
-console.log();
+function imprimirReporte(registros = ventas, fecha = "2026-09-01") {
+  console.log("\n=== CAFÉ ORIGEN · MOTOR DE ANALÍTICA v0.1 ===");
+  console.log("\n1. RESUMEN GENERAL");
+  console.log("Registros:", registros.length);
+  console.log("Ventas válidas:", registros.filter(venta => venta.cantidad > 0).length);
+  console.log("Total vendido:", pesos(totalVendido(registros)));
+  console.log("Unidades:", unidadesVendidas(registros));
+  console.log("Ticket promedio:", pesos(ticketPromedio(registros)));
+  const mayor = ventaMayor(registros);
+  console.log("Mayor venta:", mayor ? mayor.producto + " · " + pesos(mayor.cantidad * mayor.precio) : "Sin ventas");
+  const delDia = ventasDelDia(registros, fecha);
+  console.log("Ventas del " + fecha + ":", delDia.length, "·", pesos(totalVendido(delDia)));
 
-// ----------------------------------------------------------------------------
-// 2. INDICADORES CON CICLOS FOR...OF (Minirreto 2)
-// ----------------------------------------------------------------------------
-console.log("--- 2. INDICADORES CON CICLOS (Minirreto 2) ---");
-console.log("Valor primera venta  :", valorVenta(ventas[0]));
-console.log("Total vendido        :", totalVendido(ventas));
-console.log("Total unidades       :", totalUnidades(ventas));
-console.log("Venta mayor valor    :", ventaMayorValor(ventas));
-console.log("Ventas en Medellín   :", ventasDeCiudad(ventas, "Medellín"));
-console.log("Promedio por venta   :", promedioPorVenta(ventas));
-console.log();
+  console.log("\n2. VENTAS POR CIUDAD");
+  console.table(Object.entries(totalPorCiudad(registros)).map(([ciudad, total]) => ({
+    ciudad, total: pesos(total)
+  })));
 
-// ----------------------------------------------------------------------------
-// 3. AGRUPACIONES Y RANKINGS CON MÉTODOS DE ARREGLO (Minirreto 3)
-// ----------------------------------------------------------------------------
-console.log("--- 3. AGRUPACIONES Y TOP K CON MÉTODOS (Minirreto 3) ---");
-console.log("Ventas válidas       :", ventasValidas(ventas));
-console.log("Resumen de ventas    :", resumenVentas(ventas));
-console.log("Total por ciudad     :", totalPorCiudad(ventas));
-console.log("Unidades por producto:", unidadesPorProducto(ventas));
-console.log("Top 3 productos ($)  :", topProductosPorValor(ventas, 3));
-console.log();
+  console.log("\n3. UNIDADES POR PRODUCTO");
+  console.table(Object.entries(unidadesPorProducto(registros)).map(([producto, unidades]) => ({
+    producto, unidades
+  })));
 
-// ----------------------------------------------------------------------------
-// 4. VERIFICACIÓN DE INMUTABILIDAD (Minirreto 4)
-// ----------------------------------------------------------------------------
-console.log("--- 4. VERIFICACIÓN DEL ARREGLO ORIGINAL (Minirreto 4) ---");
-console.log("¿Sigue teniendo 12 registros? :", ventas.length === 12);
-console.log("¿El primero sigue siendo ID 1?:", ventas[0].id === 1);
-console.log("==============================================================");
+  console.log("\n4. TOP 3 PRODUCTOS POR VALOR");
+  console.table(topProductosPorValor(registros, 3).map(([producto, total]) => ({
+    producto, total: pesos(total)
+  })));
+  console.log("=== FIN DEL REPORTE ===\n");
+}
+
+if (require.main === module) imprimirReporte();
+module.exports = { imprimirReporte, pesos };
