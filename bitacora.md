@@ -219,3 +219,13 @@ Se consolidaron las funciones del Día 1 y las herramientas de los MiniRetos 5�
 **Traza del combo 87.000:** vistos 26.000; llega 42.000, busca 45.000 (no); llega 45.000, busca 42.000 (sí). Un único recorrido.
 
 Prueba: `node src/comercial.js`. Se contemplan sin combinación, empate de frecuencias y arreglo vacío.
+
+### MiniReto 11: ventana deslizante y dos punteros
+
+**Mejor semana:** fuerza bruta `mejorSemanaBruta(dias,k)` suma cada ventana desde cero, O(nk). `mejorSemana(dias,k)` suma la primera y luego, al desplazar, resta el valor que sale y suma el que entra: O(n), O(1) espacio adicional. Devuelve `{ total, diaInicio }` con índice de inicio basado en 1. Se conserva el primer resultado si hay empate. Si k no es válido o excede días, ambas devuelven null.
+
+**Traza de tres primeras ventanas, k = 7:** [1..7] = 3.230; [2..8] = 3.210 (3.230-320+300); [3..9] = 3.090 (3.210-410+290), en miles de pesos. Se prueba equivalencia de ambas versiones sobre septiembre y 100.000 días aleatorios.
+
+**Presupuesto:** `parMasCercano` copia y ordena precios O(p log p); recorre con dos punteros desde los extremos O(p). Si la suma supera presupuesto, retrocede el derecho; si cabe, registra mejor par y avanza el izquierdo. O(p) espacio extra. No devuelve montos mayores al presupuesto, y null cuando no existe solución (por ejemplo $40.000 con el catálogo actual).
+
+Comando: `node src/ventanas.js`. Los costos incluyen la ordenación sin mutar el catálogo.
