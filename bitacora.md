@@ -149,3 +149,17 @@ Para totalVendidoM(ventas)
 - **Error del día vacío:** si se divide un total entre cero compras válidas, aparece `NaN`. Prueba: `ticketPromedio([])` y `ventasDelDia(ventas, "2026-10-01")`; corrección: el ticket retorna 0 y el día vacío suma 0. No se imprimen valores `undefined`.
 - **Comando:** `node src/reporte.js`. Cuatro secciones: resumen general, ventas por ciudad, unidades por producto y ranking.
 - **Traza manual:** suma de ventas $985.000; 21 unidades; 11 compras válidas; Medellín $356.000; ticket = 985.000 / 11 = $89.545,45. El dato original con cantidad cero permanece intacto.
+
+### MiniReto 5: generador y medición de operaciones (v0.2)
+
+**Predicción antes de medir:** si `n` se multiplica por 10, las operaciones de `totalVendidoConteo`, `ventaMayorConteo` y `totalPorCiudadConteo` se multiplicarán por 10 (O(n)). `primeraVenta` usa un solo acceso y su costo es O(1).
+
+| n | Total | Mayor | Por ciudad | Primera |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 100 | 100 | 100 | 1 |
+| 1.000 | 1.000 | 1.000 | 1.000 | 1 |
+| 10.000 | 10.000 | 10.000 | 10.000 | 1 |
+| 100.000 | 100.000 | 100.000 | 100.000 | 1 |
+
+**Comparación:** los resultados confirman crecimiento lineal frente a constante. Generador: cantidades aleatorias entre 1 y 5, clientes repetidos en torno a n/3, ciudades y productos fijos, IDs únicos.
+Comandos: `node src/medir.js`. Las funciones reciben el contador como objeto por referencia.
